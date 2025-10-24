@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>テキサスホールデム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>テキサスホールデム</h1>
+
+    <div id="game-table">
+        <div class="player-area" id="cpu-area">
+            <h2>CPU</h2>
+            <div class="cards" id="cpu-cards"></div>
+            <p>チップ: <span id="cpu-chips">1000</span></p>
+        </div>
+
+        <div id="community-area">
+            <h2>コミュニティカード</h2>
+            <div class="cards" id="community-cards"></div>
+            <p>ポット: <span id="pot-amount">0</span></p>
+        </div>
+
+        <div class="player-area" id="player-area">
+            <h2>あなた</h2>
+            <div class="cards" id="player-cards"></div>
+            <p>チップ: <span id="player-chips">1000</span></p>
+        </div>
+    </div>
+
+    <div id="actions">
+        <button id="check-btn">チェック</button>
+        <button id="bet-btn">ベット (50)</button>
+        <button id="call-btn">コール</button>
+        <button id="fold-btn">フォールド</button>
+        <button id="new-game-btn">ニューゲーム</button>
+    </div>
+
+    <div id="message-area">
+        <p id="message">新しいゲームを開始してください。</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

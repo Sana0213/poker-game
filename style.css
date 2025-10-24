@@ -1,0 +1,145 @@
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0b6623; /* 深い緑 */
+    color: white;
+    text-align: center;
+    padding-top: 20px;
+}
+
+h1 {
+    text-shadow: 2px 2px 4px #000;
+}
+
+#game-table {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border: 8px solid #8b4513; /* 木目調の茶色 */
+    border-radius: 150px;
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #0f8a37;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.player-area, #community-area {
+    width: 30%;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    /* アニメーションの基準点（親要素）にする */
+    position: relative;
+}
+
+/* アクションボタンのスタイル */
+#actions button {
+    font-size: 16px;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #c0c0c0; /* シルバー */
+    color: #000;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#actions button:hover:not(:disabled) {
+    background-color: #ffd700; /* ゴールド */
+    transform: scale(1.05);
+}
+
+#actions button:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* メッセージエリア */
+#message-area {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 25px;
+    font-weight: bold;
+}
+
+
+/* --- ここからアニメーション用CSS --- */
+
+/* 1. カード全体のコンテナ（配布アニメーション用）*/
+.card-container {
+    perspective: 1000px; /* 3D効果の奥行き */
+    width: 60px;
+    height: 90px;
+    margin: 5px;
+    
+    /* アニメーションを滑らかにする */
+    transition: transform 0.6s ease-out, opacity 0.5s;
+    
+    /* 配布前の初期状態（画面中央上部、小さく透明に）*/
+    position: absolute; 
+    opacity: 0;
+    transform: translate(0, -200px) scale(0.5);
+}
+
+/* 配布後の最終状態 (JSで .dealt クラスが付与される) */
+.card-container.dealt {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    position: relative; /* 横並びに戻す */
+}
+
+/* 2. カードをめくる（フリップ）アニメーション用 */
+
+/* カードの表裏をまとめる内部コンテナ */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s; /* めくれるアニメーション */
+    transform-style: preserve-3d;
+}
+
+/* JSで .flipped クラスが付与されると回転 */
+.card-container.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* カードの表面と裏面（共通スタイル） */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* 回転時に裏側を非表示 */
+    border-radius: 8px;
+    border: 1px solid black;
+    box-shadow: 3px 3px 5px rgba(0,0,0,0.3);
+}
+
+/* カードの表面（ランクとスート） */
+.card-front {
+    background-color: white;
+    color: black;
+    transform: rotateY(180deg); /* 最初から裏返しておく */
+    
+    /* 中身を中央揃えにするためのFlexbox */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* カードの裏面 */
+.card-back {
+    background-color: purple; /* カードの裏面の色 */
+    color: white;
+}
